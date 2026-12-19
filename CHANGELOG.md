@@ -2,8 +2,19 @@
 
 Registro automatizado de alterações do projeto (gerenciado via `python_tools/changelog_manager.py`).
 
+## [2026-12-19]
+
+- **[Documentação]** (`release`): Exemplo generico de nome de log no comentario do log_inspector; pacotes v1.4.0 regerados (Arquivos: `python_tools/log_inspector.py`)
+- **[Manutenção]** (`release`): Release publica v1.4.0 preparada: indice de simbolos, edicao parcial, blindagem multi-sessao e UTF-8; VSIX, ZIP win64 e documentacao publica (Arquivos: `CMakeLists.txt`, `README.md`, `vscode-extension/package.json`, `vscode-extension/src/extension.ts`, `browser-extension/popup.js`, `browser-extension/content.css`, `python_tools/install_aisegment.py`)
+- **[Correção]** (`memoria`): Snapshot nao sobrescreve memoria, grafo e telemetria de outras sessoes; busy_timeout 5000ms; init_handoff usa memoria_trabalho e remove kv_cache (Arquivos: `src/db_manager.cpp`, `python_tools/init_handoff.py`)
+- **[Correção]** (`memoria`): Blindagem UTF-8 na memoria de trabalho e no servidor MCP; instalador nao reinjeta a secao 0 quando o protocolo ja esta coberto (Arquivos: `src/db_manager.cpp`, `src/mcp_server.cpp`, `python_tools/install_aisegment.py`, `AGENTS.md`, `CLAUDE.md`)
+- **[Correção]** (`parser`): Raw strings R() e separadores de digitos deixam de quebrar o fatiador C++ e o validator.py (Arquivos: `src/db_manager.cpp`, `python_tools/validator.py`)
+- **[Funcionalidade]** (`core`): v1.4.0: indice global aisegment_find, filtros prefix/line_range/limit no skeleton, modos patch/insert_before/insert_after, segmento __includes__, prototipos em headers, sobrecargas nome@linha, ids estaveis na reindexacao e retorno de segment_hash/linhas apos edicao. Mudanca de contrato: CONFLICT_DETECTED passa a HASH_MISMATCH e o hash ignora CRLF e espacos finais (Arquivos: `src/db_manager.hpp`, `src/db_manager.cpp`, `src/edit_engine.cpp`, `src/symbol_index.cpp`, `src/mcp_server.cpp`, `src/native_host.cpp`, `CMakeLists.txt`, `README.md`, `tests/semantic/test_semantic_v140.py`)
+
 ## [2026-12-18]
 
+- **[Manutenção]** (`release`): Empacotamento v1.1.0 sob pedido explicito: dist/aisegment-1.1.0.vsix, dist/AISegment-v1.1.0-win64.zip e dist/github-public atualizado; install-global executado (Arquivos: `dist/aisegment-1.1.0.vsix`, `dist/AISegment-v1.1.0-win64.zip`, `dist/github-public/README.md`, `README.md`)
+- **[Funcionalidade]** (`cas`): v1.1.0: Validacao de Hash por Segmento (Compare-and-Swap/Optimistic Locking): hash FNV-1a 64-bit em skeleton/read, expected_hash em aisegment_edit com CONFLICT_DETECTED (current_hash/current_content), propagacao no native host, telemetria conflitos_cas_bloqueados e testes tests/cas (Arquivos: `src/db_manager.hpp`, `src/db_manager.cpp`, `src/mcp_server.cpp`, `src/native_host.cpp`, `src/main.cpp`, `CMakeLists.txt`, `vscode-extension/package.json`, `browser-extension/manifest.json`, `tests/cas/test_cas_hash.py`, `tests/native_host/test_native_host.py`)
 - **[Manutenção]** (`release`): Release publica v1.0.3: versao sincronizada, rebuild Release /W4, aisegment-1.0.3.vsix, AISegment-v1.0.3-win64.zip (somente binario, python_tools, browser-extension, LICENSE e README), README PT/EN e dist/github-public/ (Arquivos: `CMakeLists.txt`, `src/db_manager.hpp`, `src/mcp_server.cpp`, `vscode-extension/package.json`, `python_tools/install_aisegment.py`, `README.md`, `LICENSE.txt`)
 - **[Correção]** (`browser-extension`): normalizeAction tolerante (args/arguments/params/input ou campos na raiz) e logs de diagnóstico [AISegment] no console (Arquivos: `browser-extension/content.js`)
 - **[Correção]** (`browser-extension`): v1.0.3: cardAnchor ignora <code> aninhados em <pre> (realce de sintaxe do Google AI Mode) ao delimitar o card; primeira varredura imediata e em DOMContentLoaded/load (Arquivos: `browser-extension/content.js`, `browser-extension/manifest.json`, `browser-extension/popup.html`)
