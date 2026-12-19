@@ -1,0 +1,78 @@
+================================================================================
+MANUAL RAPIDO DE COMANDOS E OPERACAO - AISEGMENT (v1.4.0) - QUICKLOOK
+================================================================================
+
+1. INICIALIZACAO DE PROJETO (HANDOFF + GOVERNANCA)
+--------------------------------------------------------------------------------
+Configura o banco persistente (.aisegment/state.db) e copia AGENTS.md e CLAUDE.md
+para qualquer repositorio alvo:
+
+  # Inicializar em um projeto especifico:
+  python python_tools/init_handoff.py --target C:\caminho\do\projeto --write-docs
+
+  # Inicializar na pasta atual:
+  python python_tools/init_handoff.py --target . --write-docs
+
+  # Sobrescrever docs existentes ou resetar o handoff do zero:
+  python python_tools/init_handoff.py --target C:\caminho\do\projeto --write-docs --force
+
+  # Auditar o estado atual do handoff no terminal (pos-sessao):
+  python python_tools/init_handoff.py --target C:\caminho\do\projeto --audit
+
+
+2. FERRAMENTAS MCP DO AGENTE (FLUXO SEMANTICO SEM CONTAGEM DE LINHAS)
+--------------------------------------------------------------------------------
+Comandos utilizados pelos agentes de IA (Claude Code, Gemini, Cursor, etc.):
+
+  [Descoberta e Navegacao]
+  - aisegment_telemetry       : Inicia a sessao, mostra workspace, politicas e metricas.
+  - aisegment_find            : Busca funcoes/simbolos no indice global (retorna arquivo e linhas).
+  - aisegment_refs            : Mostra onde uma funcao e definida e onde e chamada.
+  - aisegment_skeleton        : Lista a estrutura de um arquivo (aceita prefix, line_range, limit).
+
+  [Leitura e Edicao Cirurgica]
+  - aisegment_read            : Le apenas a funcao alvo (ou "__includes__" para o topo do arquivo).
+  - aisegment_edit (replace)  : Substitui uma funcao completa (< 100 linhas) validando hash.
+  - aisegment_edit (patch)    : Altera trecho especifico dentro de funcoes longas (> 100 linhas).
+  - aisegment_edit (insert)   : Insere funcao nova via "insert_before", "insert_after" ou "append".
+
+  [Memoria Persistente e Automacao]
+  - aisegment_mem_list        : Lista chaves salvas em .aisegment/state.db.
+  - aisegment_mem_get / set   : Le ou atualiza o namespace "handoff" e planos da sessao.
+  - aisegment_policy          : Consulta/altera politicas (use_aisegment, autopilot, build_mode).
+  - aisegment_pipeline        : Executa build e operacoes declarativas com log filtrado.
+  - aisegment_log_inspect     : Resume logs extensos de erro/build sem estourar o contexto.
+
+
+3. CHAVES PADRAO DO NAMESPACE `handoff` (PASSAGEM DE BASTAO)
+--------------------------------------------------------------------------------
+  - handoff/status_atual      : Situacao do ultimo build e estabilidade da branch.
+  - handoff/ultima_entrega    : Resumo dos simbolos e arquivos alterados na sessao.
+  - handoff/pendencias        : Tarefas PENDING (deve ser "Nenhuma" antes de compilar).
+  - handoff/proximo_passo     : Instrucao exata de onde o proximo agente deve comecar.
+  - handoff/alertas_bypass    : Registro obrigatorio caso alguma ferramenta nativa tenha sido usada.
+
+
+4. SCRIPTS AUXILIARES (CLI PYTHON)
+--------------------------------------------------------------------------------
+  # Registrar entrega no CHANGELOG.md (nunca editar manualmente):
+  python python_tools/changelog_manager.py --type feat --scope core --msg "Descricao" --files "arq.cpp"
+
+  # Salvar checkpoint de memoria em .aisegment/dumps/:
+  python python_tools/memory_checkpoint.py --flush --tag nome_etapa --clean-temp
+
+  # Listar ou restaurar checkpoints salvos:
+  python python_tools/memory_checkpoint.py --list
+  python python_tools/memory_checkpoint.py --restore --file latest
+
+  # Rodar validador lexico/AST manualmente em um arquivo:
+  python python_tools/validator.py caminho/do/arquivo.cpp
+
+
+5. REGRAS DE OURO PARA OS AGENTES
+--------------------------------------------------------------------------------
+  1. Sempre iniciar com `aisegment_telemetry` e leitura do namespace `handoff`.
+  2. Nunca ler arquivos inteiros nem calcular numeros de linha para editar codigo.
+  3. Nunca compilar enquanto `handoff/pendencias` nao estiver igual a "Nenhuma".
+  4. Sempre gravar o `handoff` atualizado e rodar o checkpoint ao encerrar a sessao.
+================================================================================

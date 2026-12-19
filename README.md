@@ -1,6 +1,6 @@
 # AISegment — Cirurgia de Código & Memória MCP
 
-**Versão / Version:** `1.0.3`
+**Versão / Version:** `1.4.0`
 **Autor / Author:** Laurinaldo Junior — `Copyright (c) 2026 Laurinaldo Junior`
 **Licença / License:** Freeware, distribuição binária gratuita / free binary distribution (`LICENSE.txt`). Código-fonte fechado, direitos reservados / closed source, all rights reserved.
 
@@ -10,6 +10,15 @@
 ---
 
 ## Português (Brasil)
+
+### Novidades da v1.4.0
+
+- **`aisegment_find`:** índice global de símbolos, para localizar qualquer função sem grep.
+- **Edição parcial:** `patch`, `insert_before` e `insert_after`, além de `replace`.
+- **`__includes__`:** o topo de arquivos C/C++ vira um segmento editável (`segment_id = 0`).
+- **Sobrecargas:** seleção por `nome@linha` ou `nome(parametros)`.
+- **`HASH_MISMATCH` tolerante a CRLF:** conflitos reais são bloqueados; diferenças só de fim de linha, não.
+- **Blindagem multi-sessão e UTF-8:** várias instâncias (editor e agentes) usam o mesmo workspace sem sobrescrever a memória, o grafo ou a telemetria umas das outras. Bytes fora de UTF-8 não derrubam o servidor, e a memória gravada em Windows-1252 é convertida.
 
 ### O que é
 
@@ -25,8 +34,8 @@ O **AISegment** evita que agentes de IA leiam e reescrevam arquivos inteiros. O 
 
 | Arquivo | Conteúdo |
 | :--- | :--- |
-| `aisegment-1.0.3.vsix` | Extensão VS Code / Antigravity (painéis, políticas, MCP auto-registrado) com o motor embutido. |
-| `AISegment-v1.0.3-win64.zip` | `aisegment.exe`, `python_tools/`, `browser-extension/`, `LICENSE.txt`, `README.md`. |
+| `aisegment-1.4.0.vsix` | Extensão VS Code / Antigravity (painéis, políticas, MCP auto-registrado) com o motor embutido. |
+| `AISegment-v1.4.0-win64.zip` | `aisegment.exe`, `python_tools/`, `browser-extension/`, `LICENSE.txt`, `README.md`. |
 
 ### Instalação
 
@@ -35,9 +44,9 @@ Requisitos: Windows 10/11 x64 e Python 3.10 ou superior no PATH (usado pelo vali
 **1. Extensão do VS Code / Antigravity (`.vsix`)**
 
 ```powershell
-code --install-extension aisegment-1.0.3.vsix --force
+code --install-extension aisegment-1.4.0.vsix --force
 # Antigravity
-antigravity --install-extension aisegment-1.0.3.vsix --force
+antigravity --install-extension aisegment-1.4.0.vsix --force
 ```
 
 Ou, no editor: *Extensões → `⋯` → Instalar do VSIX…*. Recarregue a janela. A extensão registra o servidor MCP sozinha.
@@ -95,15 +104,33 @@ Para inicializar um projeto: `python python_tools\install_aisegment.py --init-pr
 
 | Tool | Finalidade |
 | :--- | :--- |
-| `aisegment_skeleton` | Mapa estrutural do arquivo (IDs, símbolos, tipos, linhas), sem os corpos. |
+| `aisegment_find` | Índice global de símbolos: arquivo, linhas, `line_count`, tipo e assinatura, sem grep. |
+| `aisegment_skeleton` | Mapa estrutural do arquivo (IDs, símbolos, tipos, linhas), sem os corpos. Filtros `prefix`, `line_range`, `limit`. |
 | `aisegment_read` | Lê só o segmento por `segment_id` ou `simbolo`. |
-| `aisegment_edit` | `batchUpdate` transacional com validação, backup `.bkp` e gravação atômica. |
+| `aisegment_edit` | Edição atômica (`replace`, `patch`, `insert_before`, `insert_after`) com validação, backup `.bkp` e novo `segment_hash` na resposta. |
 | `aisegment_mem_list` / `aisegment_mem_get` / `aisegment_mem_set` | Memória persistente do workspace. |
 | `aisegment_telemetry` | Versão, políticas, grafo, saúde do ambiente e economia estimada de tokens. |
 | `aisegment_pipeline` | Pipelines declarativos locais (`mkdir`, `create_file`, `move`, `delete`, `build`). |
 | `aisegment_policy` | Consulta/altera `use_aisegment`, `autopilot`, `build_mode`, `auto_package`. |
 | `aisegment_log_inspect` | Resume logs extensos (agrupa repetições, extrai erros). |
 | `aisegment_refs` | Definições e chamadas pelo grafo de funções (`deep_search` opcional). |
+
+### Fluxo de edição (v1.4.0)
+
+O padrão é trabalhar por **função completa**; patch e inserção são apoio.
+
+1. **Localizar:** `aisegment_find(query="RenderRoads")` devolve arquivo, linhas e `line_count`. O índice fica em `.aisegment/symbol_index.json` e é atualizado por data e tamanho dos arquivos.
+2. **Ler:** `aisegment_read(filepath, simbolo="RenderRoads")` devolve o código e o `hash`.
+3. **Gravar (padrão):** `aisegment_edit(filepath, simbolo, novo_codigo, expected_hash)` com a função completa. A resposta traz `segment_hash`, `start_line` e `end_line` novos, sem precisar de outro `skeleton`.
+
+Apoio:
+
+- **Funções longas (> 100 linhas):** `mode="patch"` com `target_snippet` e `replacement_snippet`. O trecho precisa ser único dentro da função.
+- **Código novo:** `mode="insert_before"` ou `"insert_after"`, ancorado em um segmento existente. `insert_after` em uma classe ou namespace aberto insere dentro dele; para inserir depois, use o `id` do segmento `*_fim`.
+- **Includes:** o segmento `__includes__` (`segment_id = 0`) reúne o topo de arquivos C/C++ (`#include`, `#pragma`, `#define`).
+- **Sobrecargas:** use `nome@linha` ou `nome(parametros)`. Um nome ambíguo devolve `SYMBOL_AMBIGUOUS` com os candidatos.
+
+Se o arquivo mudar fora do AISegment, ele é reindexado no acesso seguinte e os `segment_id` de símbolos mantidos não mudam. Um `expected_hash` desatualizado devolve `HASH_MISMATCH` (antes `CONFLICT_DETECTED`) com o código atual, sem gravar nada. O hash ignora CRLF/LF e espaços no fim das linhas. A quebra de linha original do arquivo é preservada.
 
 ### Segurança e privacidade
 
@@ -119,6 +146,15 @@ Remova a extensão do editor e do navegador, apague `%USERPROFILE%\.aisegment`, 
 
 ## English
 
+### What's new in v1.4.0
+
+- **`aisegment_find`:** a global symbol index to locate any function without grep.
+- **Partial editing:** `patch`, `insert_before` and `insert_after`, alongside `replace`.
+- **`__includes__`:** the top of C/C++ files is an editable segment (`segment_id = 0`).
+- **Overloads:** pick one with `name@line` or `name(params)`.
+- **CRLF-tolerant `HASH_MISMATCH`:** real conflicts are blocked; line-ending differences alone are not.
+- **Multi-session and UTF-8 hardening:** several instances (editor and agents) can share a workspace without overwriting each other's memory, graph or telemetry. Non-UTF-8 bytes no longer crash the server, and memory written as Windows-1252 is converted.
+
 ### What it is
 
 **AISegment** stops AI agents from reading and rewriting whole files. The agent inspects a file skeleton, reads only the symbol it needs, and commits validated edits with a backup, leaving every other byte untouched.
@@ -133,8 +169,8 @@ Remova a extensão do editor e do navegador, apague `%USERPROFILE%\.aisegment`, 
 
 | File | Contents |
 | :--- | :--- |
-| `aisegment-1.0.3.vsix` | VS Code / Antigravity extension (panels, policies, auto-registered MCP) with the embedded engine. |
-| `AISegment-v1.0.3-win64.zip` | `aisegment.exe`, `python_tools/`, `browser-extension/`, `LICENSE.txt`, `README.md`. |
+| `aisegment-1.4.0.vsix` | VS Code / Antigravity extension (panels, policies, auto-registered MCP) with the embedded engine. |
+| `AISegment-v1.4.0-win64.zip` | `aisegment.exe`, `python_tools/`, `browser-extension/`, `LICENSE.txt`, `README.md`. |
 
 ### Installation
 
@@ -143,9 +179,9 @@ Requirements: Windows 10/11 x64 and Python 3.10+ on PATH (used by the validator 
 **1. VS Code / Antigravity extension (`.vsix`)**
 
 ```powershell
-code --install-extension aisegment-1.0.3.vsix --force
+code --install-extension aisegment-1.4.0.vsix --force
 # Antigravity
-antigravity --install-extension aisegment-1.0.3.vsix --force
+antigravity --install-extension aisegment-1.4.0.vsix --force
 ```
 
 Or in the editor: *Extensions → `⋯` → Install from VSIX…*. Reload the window. The extension registers the MCP server by itself.
@@ -203,15 +239,33 @@ To initialize a project: `python python_tools\install_aisegment.py --init-projec
 
 | Tool | Purpose |
 | :--- | :--- |
-| `aisegment_skeleton` | File structure map (IDs, symbols, kinds, lines) without bodies. |
+| `aisegment_find` | Global symbol index: file, lines, `line_count`, kind and signature, no grep needed. |
+| `aisegment_skeleton` | File structure map (IDs, symbols, kinds, lines) without bodies. Filters: `prefix`, `line_range`, `limit`. |
 | `aisegment_read` | Reads only the segment given by `segment_id` or `simbolo`. |
-| `aisegment_edit` | Transactional `batchUpdate` with validation, `.bkp` backup and atomic write. |
+| `aisegment_edit` | Atomic edits (`replace`, `patch`, `insert_before`, `insert_after`) with validation, `.bkp` backup and the new `segment_hash` in the response. |
 | `aisegment_mem_list` / `aisegment_mem_get` / `aisegment_mem_set` | Workspace persistent memory. |
 | `aisegment_telemetry` | Version, policies, graph, environment health and estimated token savings. |
 | `aisegment_pipeline` | Local declarative pipelines (`mkdir`, `create_file`, `move`, `delete`, `build`). |
 | `aisegment_policy` | Reads/changes `use_aisegment`, `autopilot`, `build_mode`, `auto_package`. |
 | `aisegment_log_inspect` | Summarizes long logs (groups repeats, extracts errors). |
 | `aisegment_refs` | Definitions and calls from the function graph (optional `deep_search`). |
+
+### Editing workflow (v1.4.0)
+
+The default is **whole-function** editing; patch and insert are helpers.
+
+1. **Locate:** `aisegment_find(query="RenderRoads")` returns file, lines and `line_count`. The index lives in `.aisegment/symbol_index.json` and is refreshed by file time and size.
+2. **Read:** `aisegment_read(filepath, simbolo="RenderRoads")` returns the code and its `hash`.
+3. **Write (default):** `aisegment_edit(filepath, simbolo, novo_codigo, expected_hash)` with the full function. The response carries the new `segment_hash`, `start_line` and `end_line`, so no extra `skeleton` call is needed.
+
+Helpers:
+
+- **Long functions (> 100 lines):** `mode="patch"` with `target_snippet` and `replacement_snippet`. The snippet must be unique inside the function.
+- **New code:** `mode="insert_before"` or `"insert_after"`, anchored on an existing segment. `insert_after` on an open class or namespace inserts inside it; to insert after it, use the `id` of the `*_fim` segment.
+- **Includes:** the `__includes__` segment (`segment_id = 0`) holds the top of C/C++ files (`#include`, `#pragma`, `#define`).
+- **Overloads:** use `name@line` or `name(params)`. An ambiguous name returns `SYMBOL_AMBIGUOUS` with the candidates.
+
+If a file changes outside AISegment it is reindexed on the next access, and the `segment_id` of surviving symbols stays the same. A stale `expected_hash` returns `HASH_MISMATCH` (formerly `CONFLICT_DETECTED`) with the current code and writes nothing. The hash ignores CRLF/LF and trailing spaces. The file's original line endings are preserved.
 
 ### Security and privacy
 
