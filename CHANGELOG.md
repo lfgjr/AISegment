@@ -2,6 +2,20 @@
 
 Registro automatizado de alterações do projeto (gerenciado via `python_tools/changelog_manager.py`).
 
+## [2026-12-28]
+
+- **[Maintenance]** (`release`): Beta test release v2.3.2.035 (commercial and source packages) (Files: `version files`)
+- **[Funcionalidade]** (`installer`): Package layout bin/ and lang/, channel id in release.json and --with-source package (Files: `python_tools/install_aisegment.py`, `tests/installer/test_installer.py`)
+- **[Funcionalidade]** (`installer`): Pacote com aisegment-traycore.exe e extensoes VS Code/Visual Studio, release.json com componentes, instalacao automatica, pergunta de reinicio e aisegment --doctor (v2.3.1.035) (Files: `python_tools/install_aisegment.py`, `python_tools/doctor.py`, `src/main.cpp`, `INSTALL.md`)
+- **[Refactoring]** (`python_tools`): Mensagens dos scripts Python em en-US (v2.3.1, build 2.3.1.035); validator aceita BOM; item Language na arvore do VS Code (Files: `python_tools`, `vscode-extension/src`)
+- **[Funcionalidade]** (`mcp`): Codigos estaveis de erro (_meta.code) no lugar de texto traduzido; aisegment_test only_failed com arquivo, linha e assert; content_file no aisegment_edit; string_inventory.py (build 2.3.1.035) (Files: `src/mcp_server.cpp`, `src/ops_center.cpp`, `python_tools/test_runner.py`, `python_tools/string_inventory.py`)
+- **[Funcionalidade]** (`core`): Native en-US output for the C++ engine, CLI, Hub Daemon and errors (JSON keys and status codes unchanged); main messages wired to the i18n catalog; injected CLAUDE.md block in en-US (old section still migrated); preflight blocks Portuguese C++ literals (build 2.3.1.034) (Arquivos: `src/*`, `python_tools/install_aisegment.py`, `python_tools/preflight_check.py`, `python_tools/bump_version.py`, `config_templates/lang/*`, `AGENTS.md`, `AGENTS.pt-BR.md`, `README-en.md`, `tests/*`)
+- **[Funcionalidade]** (`motor/preflight`): 2.3.1.033: indice respeita .gitignore; aisegment_edit rewrite e insert_member em JSON; leitura por faixa de linhas; .txt; imports TS agrupados; cache i18n por mtime; limite de RAM 65%; marcadores neutros; preflight_check.py, test_contracts e tasks preflight_diff_scan/i18n_parity_audit no AIS-Turbo (Arquivos: `src/db_manager.cpp`, `src/mcp_server.cpp`, `src/i18n.cpp`, `src/turbo_manager.cpp`, `python_tools/preflight_check.py`, `tests/bridge/test_contracts.py`)
+- **[Documentação]** (`governanca`): Regras locais do repositorio (Git e governanca da suite) movidas do AGENTS.md/AGENTS.pt-BR.md distribuidos para regras_claude.md; relatorio da sessao 032 (Arquivos: `AGENTS.md`, `AGENTS.pt-BR.md`, `regras_claude.md`, `sugestoes/relatorio_032.md`)
+- **[Funcionalidade]** (`i18n`): v2.3.1.032: catalogo de idiomas (en-US/pt-BR), GET/POST /bridge/i18n, --lang, extensao e documentos do pacote em en-US (Arquivos: `src/i18n.*`, `config_templates/lang/`, `vscode-extension`, `python_tools`, `AGENTS.md`, `INSTALL.md`, `turbo.md`)
+- **[Documentação]** (`governanca`): Regras do versionamento Git local no AGENTS.md (secao 3) (Arquivos: `AGENTS.md`)
+
+
 ## [2026-12-19]
 
 - **[Documentação]** (`release`): Exemplo generico de nome de log no comentario do log_inspector; pacotes v1.4.0 regerados (Arquivos: `python_tools/log_inspector.py`)
