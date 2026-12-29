@@ -25,7 +25,7 @@
 ## Quick Start
 
 1. Download the latest Windows x64 release package (`AISegment-v2.3.2.035-win64.zip`) from [**Releases**](../../releases/latest) and extract it to a folder.
-2. Open that folder in your AI-enabled editor (**VS Code**, **Visual Studio**, or **Antigravity**), attach `INSTALL.md` to your chat, and ask your agent:
+2. Open that folder in your AI-enabled editor (**VS Code**, **Visual Studio**, **Antigravity**, or **Claude Code**), attach `INSTALL.md` to your chat, and ask your agent:
    > *"Read `INSTALL.md` and run the complete installation."*
 3. Or run the assisted installer from PowerShell inside the extracted folder:
    ```powershell
