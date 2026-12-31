@@ -1,5 +1,11 @@
 # What's new
 
+## v2.5.3.008
+
+- **A cleaner download.** The package now comes with these short notes instead of the internal development history.
+- **Side panel, in order.** Put the blue panel wherever you like. Messages you queue are sent one by one, in the order you wrote them.
+- **Fits your computer.** It notices when free memory is running low and eases off on its own.
+
 ## v2.5.3.007
 
 - **Side panel for your web chats.** Move it, resize it and line up several messages while the AI is still answering. Works with Google AI Mode, ChatGPT and Claude.
