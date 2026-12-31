@@ -1,0 +1,62 @@
+name: Sync release info into README
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to list in the README (for example v2.5.3.007)
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-release-readme
+  cancel-in-progress: false
+
+jobs:
+  readme:
+    # Alpha and Beta releases are marked as prerelease and are never listed.
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      REPO: ${{ github.repository }}
+      BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Download the release manifests
+        run: |
+          # A release can be published before its files finish uploading: wait for them.
+          for attempt in $(seq 1 30); do
+            if gh release download "$TAG" --repo "$REPO" --dir "$RUNNER_TEMP/assets" \
+                 --pattern release.json --pattern extensions.json --clobber \
+               && [ -f "$RUNNER_TEMP/assets/release.json" ] && [ -f "$RUNNER_TEMP/assets/extensions.json" ]; then
+              exit 0
+            fi
+            echo "Manifests not available yet (attempt $attempt)"
+            sleep 20
+          done
+          echo "release.json or extensions.json not found in $TAG" >&2
+          exit 1
+
+      - name: Rewrite the release block
+        run: python3 .github/scripts/sync_release_readme.py --repo "$REPO" --tag "$TAG" --assets "$RUNNER_TEMP/assets"
+
+      - name: Commit when the README changed
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "README already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "docs: README release block for $TAG"
+          git push origin "HEAD:$BRANCH"

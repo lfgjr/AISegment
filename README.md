@@ -1,96 +1,85 @@
-# AISegment — Surgical Code Slicing & MCP Memory
+# AISegment
 
-**Version:** `2.4.3.005`
-**Author:** Laurinaldo Junior — `Copyright (c) 2026 Laurinaldo Junior`
-**License:** Freeware, free binary distribution (`LICENSE.txt`). Closed source, all rights reserved.
-**Português:** [README.md](README.md)
+**Your AI agent spends fewer tokens, answers faster and remembers where it stopped.**
 
-> Your AI agent reads only the code it needs, edits it safely and remembers where it stopped. Native engine, running on your machine.
+[![Release](https://img.shields.io/github/v/release/lfgjr/AISegment?label=release)](https://github.com/lfgjr/AISegment/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/lfgjr/AISegment/total?label=downloads)](https://github.com/lfgjr/AISegment/releases)
+[![Release date](https://img.shields.io/github/release-date/lfgjr/AISegment?label=updated)](https://github.com/lfgjr/AISegment/releases/latest)
+![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20x64-blue)
+[![License](https://img.shields.io/badge/license-freeware-brightgreen)](LICENSE.txt)
+
+[Download](https://github.com/lfgjr/AISegment/releases/latest) · [Install](#install) · [Changelog](CHANGELOG.md) · [Português](#nota-em-português)
 
 ---
-
-## Why AISegment
-
-- **Less context, lower cost.** The agent asks for one function, not the whole file. Line endings, indentation and comments of everything else stay byte for byte.
-- **Safe writes.** Every edit is validated and backed up before it reaches the disk; a stale hash writes nothing.
-- **Memory across sessions.** Plans, handoffs and decisions survive restarts, and a global history lets you switch projects without starting over.
-- **Several agents, one Hub.** Orders with your approval, background jobs, and a shared catalog of projects and files.
-- **Your data stays with you.** Local databases, loopback only by default, no AISegment server.
 
 ## What you get
 
-| Component | What it does |
+| | |
 | :--- | :--- |
-| Engine (`aisegment.exe`) | MCP server, symbol index, lossless slicers, Hub Daemon on port `47000`. |
-| VS Code and Visual Studio extensions | Panels, policies and automatic MCP registration. |
-| Browser extension | Connects AI web chats to your workspace, always with your approval. |
-| Tray core | Keeps the Hub within reach on Windows. |
-| Turbo Mode (`turbo/`) | On-demand local LLM, native to the engine, set up by the installer. |
+| **Save tokens** | Your agent reads only the piece of code it needs, not whole files. |
+| **Faster answers** | Smaller requests mean less waiting, and everything is looked up on your own machine. |
+| **One-command setup** | One command installs the engine and the editor extensions, or your AI agent does it for you. |
+| **Fits your machine** | Eases off when memory runs low. With 8 GB or more, you can turn on an assistant that runs on your own computer. |
+| **Your IDEs** | VS Code, Visual Studio, Antigravity and other tools that speak MCP. |
+| **Your chats** | A movable side panel with a message queue for ChatGPT, Claude, Gemini, Google AI Mode, DeepSeek and Grok. |
+| **Control from your phone** | Follow progress and approve requests through your own Telegram bot. |
+| **Stays up to date** | A built-in updater gets new releases from this page and verifies every file before installing. |
 
-Lossless slicing covers C/C++, Python, C#, JavaScript/TypeScript, Rust, Go, Pascal/Delphi, Markdown, JSON, YAML, CMake and test suites.
+## Why people use it
 
-## Turbo Mode (native to the engine)
+- **Safe edits.** Changes are checked and backed up before they reach your files.
+- **Memory between sessions.** Plans, decisions and next steps survive restarts.
+- **Several agents, one place.** You see what they want to do and you approve it.
+- **Your code stays with you.** It runs locally and there is no AISegment server.
 
-The Hub summarizes build errors with a small language model running on your machine, only when needed. The installation already sets the mode (`off`, `auto` or `on`) from your RAM and CPU; nothing leaves your computer. The model (about 1.1 GB) is not in the package: fetch it once with `python C:\AISegment\turbo\setup_turbo_llm.py`. Details in section 10 of `INSTALL.md`.
+<!-- RELEASE:START -->
+## Download: version 2.5.3.007
 
-## Packages
+**[Download AISegment-v2.5.3.007-win64.zip](https://github.com/lfgjr/AISegment/releases/download/v2.5.3.007/AISegment-v2.5.3.007-win64.zip)** (28.8 MB)
 
-| File | Contents |
-| :--- | :--- |
-| `AISegment-v2.4.3.BBB-win64.zip` | Engine, tools, Turbo Mode, extensions, `INSTALL.md` and license. |
-| `aisegment-2.4.3.vsix` | VS Code / Antigravity extension with the embedded engine. |
+| What | File | SHA-256 |
+| :--- | :--- | :--- |
+| Complete package (Windows x64) | [`AISegment-v2.5.3.007-win64.zip`](https://github.com/lfgjr/AISegment/releases/download/v2.5.3.007/AISegment-v2.5.3.007-win64.zip) | `29dab4018cfc88e0179752f9e471248c26406b1c183480c3a3e3cf4285788ab2` |
+| Browser extension (Chrome, Edge, Firefox) | [`aisegment-browser-extension.zip`](https://github.com/lfgjr/AISegment/releases/download/v2.5.3.007/aisegment-browser-extension.zip) | `12626329a99a04fdffab1d10d6fdf4a4e37234f1cb8050e2fb97ff96b73f85a8` |
+| VS Code / Antigravity extension | [`aisegment-vscode-2.5.3.vsix`](https://github.com/lfgjr/AISegment/releases/download/v2.5.3.007/aisegment-vscode-2.5.3.vsix) | `f65dea0eff6967ab87c22595b27d4f66912cd79de117e34678bda488457746bc` |
+| VS Code chat bridge | [`aisegment-vscode-bridge-1.0.3.vsix`](https://github.com/lfgjr/AISegment/releases/download/v2.5.3.007/aisegment-vscode-bridge-1.0.3.vsix) | `de48a214b71643d9f1e92053579a410c8a947244f2adbf6ccb4f462504a7046d` |
+| Visual Studio extension | [`AISegment.VisualStudio.vsix`](https://github.com/lfgjr/AISegment/releases/download/v2.5.3.007/AISegment.VisualStudio.vsix) | `0b650a351bc49d22267e1884d2cd9ce64abb822ddf632cebc48b12c5cce1557f` |
 
-## Requirements
-
-- Windows 10 or 11, x64.
-- Python 3.10 or newer on PATH (3.15 recommended).
-- VS Code, Visual Studio 2026, Antigravity or another MCP client; a current browser for the Cockpit.
+The package already contains the extensions; the separate files are for installing just one of them.
+[All releases](https://github.com/lfgjr/AISegment/releases)
+<!-- RELEASE:END -->
 
 ## Install
 
-**With your AI agent (recommended):** unzip the package, open the folder in the editor, attach `INSTALL.md` and ask the agent: `Read INSTALL.md and run the complete installation.`
+You need Windows 10 or 11 (x64), [Python](https://www.python.org/downloads/) 3.10 or newer and at least 4 GB of RAM (8 GB or more recommended).
 
-**By hand:**
+**With your AI agent (easiest):** unzip the package, open the folder in your editor, attach `INSTALL.md` and ask: *"Read INSTALL.md and run the complete installation."*
 
-```powershell
-python python_tools\install_aisegment.py --install-global
-python python_tools\install_aisegment.py --init-project C:\path\to\project
-aisegment --doctor
-```
-
-The binary goes to `C:\AISegment\bin` (verified swap with rollback). The operating rules live in one place, `C:\AISegment\AGENTS.md`; each project only keeps a short pointer.
-
-**Browser extension:** open the extensions page, turn on Developer mode, *Load unpacked* and pick `C:\AISegment\browser-extension`. In Firefox use `about:debugging` → *Load Temporary Add-on*.
-
-## Update
+**One command:** keep the `.zip` and `release.json` in the same folder, replace `<version>` and run:
 
 ```powershell
-python <package>\python_tools\install_aisegment.py --update-from <file.zip>
+python -m zipfile -e AISegment-v<version>-win64.zip _ais_tmp
+python _ais_tmp\AISegment-v<version>-win64\python_tools\install_aisegment.py --update-from AISegment-v<version>-win64.zip
 ```
 
-Every file is checked by SHA-256 and your settings are kept. To follow GitHub releases, set `update_config.json` and run `python python_tools\github_updater.py apply`. Details in `INSTALL.md`.
+Then connect a project:
 
-## Uninstall
+```powershell
+python C:\AISegment\python_tools\install_aisegment.py --init-project C:\path\to\project
+```
 
-Remove the extensions from the editor and browser, delete `C:\AISegment`, the Native Messaging keys `HKCU\Software\...\NativeMessagingHosts\com.laurinaldo.aisegment` and the PATH entry.
+**Browser panel:** in Chrome or Edge, turn on Developer mode, choose *Load unpacked* and pick `C:\AISegment\browser-extension`. In Firefox, open `about:debugging` and use *Load Temporary Add-on*.
+
+## License
+
+Free to use, including commercial work. Closed source, all rights reserved. See [LICENSE.txt](LICENSE.txt).
 
 ---
 
-© 2026 Laurinaldo Junior. Todos os direitos reservados / All rights reserved.
+## Summary
 
-<!-- AIS_PACKAGER:START -->
-### Package contents (v2.4.3.005)
+AISegment makes AI coding cheaper and quicker: your agent reads just what matters, edits safely, remembers the work and keeps you in control, on your own computer.
 
-| Component | Version | In this package |
-| :--- | :--- | :--- |
-| Engine and Python tools | 2.4.3.005 | yes |
-| AIS-TrayCore (`bin/aisegment-traycore.exe`) | 1.0.0.006 | yes |
-| VS Code extension (`extensions/aisegment-vscode-*.vsix`) | same as the engine | yes |
-| Visual Studio extension (`extensions/AISegment.VisualStudio.vsix`) | 1.0.0.002 | yes |
-| Browser extension (`browser-extension/`) | own version | yes |
-| Native AIS-Turbo (`turbo/`), model downloaded on demand | same as the engine | yes |
-| Cockpit (Dual-Mode Architect: embedded WebView2 or Gemini API) | 2.3.1.0023 | separate download |
-| Tray (alerts and one-click approvals) | 1.0.0.013 | separate download |
+## Nota em Português
 
-Requirements: Windows 10/11 x64, Python 3.10+, 4 GB of RAM (8 GB or more for Turbo Mode).
-<!-- AIS_PACKAGER:END -->
+O AISegment deixa o trabalho com agentes de IA mais barato e mais rápido: o agente lê só o trecho necessário, edita com segurança, lembra onde parou e você aprova o que importa, inclusive pelo celular. Funciona no Windows 10/11, é gratuito e roda no seu computador. Baixe a versão mais recente na seção **Download** acima; o guia de instalação em português (`INSTALL.pt-BR.md`) vem dentro do pacote.
