@@ -33,17 +33,17 @@
 - **Your code stays with you.** It runs locally and there is no AISegment server.
 
 <!-- RELEASE:START -->
-## Download: version 2.5.3.007
+## Download: version 2.5.3.008
 
-**[Download AISegment-v2.5.3.007-win64.zip](https://github.com/lfgjr/AISegment/releases/download/v2.5.3.007/AISegment-v2.5.3.007-win64.zip)** (28.8 MB)
+**[Download AISegment-v2.5.3.008-win64.zip](https://github.com/lfgjr/AISegment/releases/download/v2.5.3.008/AISegment-v2.5.3.008-win64.zip)** (28.8 MB)
 
 | What | File | SHA-256 |
 | :--- | :--- | :--- |
-| Complete package (Windows x64) | [`AISegment-v2.5.3.007-win64.zip`](https://github.com/lfgjr/AISegment/releases/download/v2.5.3.007/AISegment-v2.5.3.007-win64.zip) | `29dab4018cfc88e0179752f9e471248c26406b1c183480c3a3e3cf4285788ab2` |
-| Browser extension (Chrome, Edge, Firefox) | [`aisegment-browser-extension.zip`](https://github.com/lfgjr/AISegment/releases/download/v2.5.3.007/aisegment-browser-extension.zip) | `12626329a99a04fdffab1d10d6fdf4a4e37234f1cb8050e2fb97ff96b73f85a8` |
-| VS Code / Antigravity extension | [`aisegment-vscode-2.5.3.vsix`](https://github.com/lfgjr/AISegment/releases/download/v2.5.3.007/aisegment-vscode-2.5.3.vsix) | `f65dea0eff6967ab87c22595b27d4f66912cd79de117e34678bda488457746bc` |
-| VS Code chat bridge | [`aisegment-vscode-bridge-1.0.3.vsix`](https://github.com/lfgjr/AISegment/releases/download/v2.5.3.007/aisegment-vscode-bridge-1.0.3.vsix) | `de48a214b71643d9f1e92053579a410c8a947244f2adbf6ccb4f462504a7046d` |
-| Visual Studio extension | [`AISegment.VisualStudio.vsix`](https://github.com/lfgjr/AISegment/releases/download/v2.5.3.007/AISegment.VisualStudio.vsix) | `0b650a351bc49d22267e1884d2cd9ce64abb822ddf632cebc48b12c5cce1557f` |
+| Complete package (Windows x64) | [`AISegment-v2.5.3.008-win64.zip`](https://github.com/lfgjr/AISegment/releases/download/v2.5.3.008/AISegment-v2.5.3.008-win64.zip) | `0c1b31669c0ea07de57467f2890c30736946870da13bd86270647ef10e696dfd` |
+| Browser extension (Chrome, Edge, Firefox) | [`aisegment-browser-extension.zip`](https://github.com/lfgjr/AISegment/releases/download/v2.5.3.008/aisegment-browser-extension.zip) | `7b761c7d342f24886151b972b9c251982fdee87d8facfbea944eb4cd6fa40184` |
+| VS Code / Antigravity extension | [`aisegment-vscode-2.5.3.vsix`](https://github.com/lfgjr/AISegment/releases/download/v2.5.3.008/aisegment-vscode-2.5.3.vsix) | `cb7cc051b381e51ccb8a0309ddc2c460a1fdf13bbdce72973f3e74364758fa7f` |
+| VS Code chat bridge | [`aisegment-vscode-bridge-1.0.3.vsix`](https://github.com/lfgjr/AISegment/releases/download/v2.5.3.008/aisegment-vscode-bridge-1.0.3.vsix) | `de48a214b71643d9f1e92053579a410c8a947244f2adbf6ccb4f462504a7046d` |
+| Visual Studio extension | [`AISegment.VisualStudio.vsix`](https://github.com/lfgjr/AISegment/releases/download/v2.5.3.008/AISegment.VisualStudio.vsix) | `0b650a351bc49d22267e1884d2cd9ce64abb822ddf632cebc48b12c5cce1557f` |
 
 The package already contains the extensions; the separate files are for installing just one of them.
 [All releases](https://github.com/lfgjr/AISegment/releases)
