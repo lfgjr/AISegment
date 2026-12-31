@@ -8,7 +8,7 @@
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20x64-blue)
 [![License](https://img.shields.io/badge/license-freeware-brightgreen)](LICENSE.txt)
 
-[Download](https://github.com/lfgjr/AISegment/releases/latest) · [Install](#install) · [Changelog](CHANGELOG.md) · [Português](#nota-em-português)
+[Download](https://github.com/lfgjr/AISegment/releases/latest) · [Install](#install) · [What's new](RELEASE_NOTES.md) · [Português](#nota-em-português)
 
 ---
 
@@ -21,7 +21,7 @@
 | **One-command setup** | One command installs the engine and the editor extensions, or your AI agent does it for you. |
 | **Fits your machine** | Eases off when memory runs low. With 8 GB or more, you can turn on an assistant that runs on your own computer. |
 | **Your IDEs** | VS Code, Visual Studio, Antigravity and other tools that speak MCP. |
-| **Your chats** | A movable side panel with a message queue for ChatGPT, Claude, Gemini, Google AI Mode, DeepSeek and Grok. |
+| **Your chats** | A movable side panel with a message queue for Google AI Mode, ChatGPT and Claude. |
 | **Control from your phone** | Follow progress and approve requests through your own Telegram bot. |
 | **Stays up to date** | A built-in updater gets new releases from this page and verifies every file before installing. |
 
