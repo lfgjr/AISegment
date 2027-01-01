@@ -1,5 +1,12 @@
 # What's new
 
+## v2.5.3.012
+- **Lighter for your coding agent.** The tool descriptions the agent loads on every turn are much shorter, so less of each conversation is spent before the work starts.
+- **Help before the memory fills up.** On long sessions the agent is now reminded to save a checkpoint.
+- **Edits that miss say why.** When a text to be replaced does not match, the closest real passage is shown, so the fix takes one try.
+- **Small instruction files.** The per-agent instruction files are now short pointers, and the detailed steps are looked up only when needed. You can adjust them in a plain text file.
+- **Groundwork for new panel features.** Support was added for choosing how each agent should work and for starting a new project. The panel buttons will come in a later update.
+
 ## v2.5.3.011
 
 - **Fewer interruptions for your coding agent.** Reading a small file or part of a file just works, and commands that only read your files are no longer treated as changes. Changing your files outside the safe editor is still blocked.
