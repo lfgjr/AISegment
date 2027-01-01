@@ -1,5 +1,11 @@
 # What's new
 
+## v2.5.3.009
+- **Smaller backups.** The backups AISegment keeps are now compressed (`.bkpz`) and can be restored whenever you need them.
+- **Start with Windows, if you want.** Turn it on with `aisegment --autostart on`. It stays off until you do.
+- **Longer project memory in your web chat.** Large notes arrive in pages, by project and section, instead of being cut off.
+- **Easier to find out what is going on.** Settings and logs can be checked without exposing passwords or tokens, and command help is clearer.
+
 ## v2.5.3.008
 
 - **A cleaner download.** The package now comes with these short notes instead of the internal development history.
