@@ -1,5 +1,14 @@
 # What's new
 
+## v2.5.3.011
+
+- **Fewer interruptions for your coding agent.** Reading a small file or part of a file just works, and commands that only read your files are no longer treated as changes. Changing your files outside the safe editor is still blocked.
+- **Shorter answers, lower cost.** Reading a piece of a file brings only what was asked, long outputs follow the size you request, and large batches are split automatically instead of being refused.
+- **Forgiving commands.** Common alternative names for a file or a function are understood, and the instructions the agent sees are clearer about types and defaults.
+- **See a file at a glance.** The outline of a file now shows how each function is called.
+- **Ready for Antigravity.** Setting up a project now also configures it for Antigravity.
+- **Quicker start in your web chat.** The extension's button for reading the project state now brings a short summary first.
+
 ## v2.5.3.009
 - **Smaller backups.** The backups AISegment keeps are now compressed (`.bkpz`) and can be restored whenever you need them.
 - **Start with Windows, if you want.** Turn it on with `aisegment --autostart on`. It stays off until you do.
